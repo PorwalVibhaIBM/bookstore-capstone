@@ -1,0 +1,60 @@
+services:
+  db:
+    image: registry.redhat.io/rhel9/postgresql-16:latest
+    environment:
+      POSTGRESQL_USER: bookstore
+      POSTGRESQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRESQL_DATABASE: bookstore
+    volumes:
+      - db-data:/var/lib/pgsql/data
+    networks: [appnet]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bookstore", "-d", "bookstore"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # nginx serves the React build and reverse-proxies /api to the backend.
+  # It is the only service published on the host, and only on the loopback interface.
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8081:8080"
+    networks: [appnet]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # The backend shares the web container's network namespace so it can bind to 127.0.0.1 only
+  # (it is never reachable from other containers or from the host).
+  api:
+    build: ./backend
+    network_mode: "service:web"
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_started
+    environment:
+      SERVER_ADDRESS: 127.0.0.1
+      SERVER_PORT: "8081"
+      DB_URL: jdbc:postgresql://db:5432/bookstore
+      DB_USERNAME: bookstore
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (32+ characters)}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:-}
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  appnet: {}
+
+volumes:
+  db-data:

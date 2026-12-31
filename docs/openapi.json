@@ -1,0 +1,1214 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "OpenAPI definition",
+                 "version":  "v0"
+             },
+    "servers":  [
+                    {
+                        "url":  "http://127.0.0.1:8080",
+                        "description":  "Generated server url"
+                    }
+                ],
+    "paths":  {
+                  "/api/cart/items/{bookId}":  {
+                                                   "put":  {
+                                                               "tags":  [
+                                                                            "cart-controller"
+                                                                        ],
+                                                               "operationId":  "update",
+                                                               "parameters":  [
+                                                                                  {
+                                                                                      "name":  "bookId",
+                                                                                      "in":  "path",
+                                                                                      "required":  true,
+                                                                                      "schema":  {
+                                                                                                     "type":  "integer",
+                                                                                                     "format":  "int64"
+                                                                                                 }
+                                                                                  }
+                                                                              ],
+                                                               "requestBody":  {
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/UpdateCartItemRequest"
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                               },
+                                                                                   "required":  true
+                                                                               },
+                                                               "responses":  {
+                                                                                 "200":  {
+                                                                                             "description":  "OK",
+                                                                                             "content":  {
+                                                                                                             "*/*":  {
+                                                                                                                         "schema":  {
+                                                                                                                                        "$ref":  "#/components/schemas/CartResponse"
+                                                                                                                                    }
+                                                                                                                     }
+                                                                                                         }
+                                                                                         }
+                                                                             }
+                                                           },
+                                                   "delete":  {
+                                                                  "tags":  [
+                                                                               "cart-controller"
+                                                                           ],
+                                                                  "operationId":  "remove",
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "bookId",
+                                                                                         "in":  "path",
+                                                                                         "required":  true,
+                                                                                         "schema":  {
+                                                                                                        "type":  "integer",
+                                                                                                        "format":  "int64"
+                                                                                                    }
+                                                                                     }
+                                                                                 ],
+                                                                  "responses":  {
+                                                                                    "200":  {
+                                                                                                "description":  "OK",
+                                                                                                "content":  {
+                                                                                                                "*/*":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/CartResponse"
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                                            }
+                                                                                            }
+                                                                                }
+                                                              }
+                                               },
+                  "/api/orders":  {
+                                      "get":  {
+                                                  "tags":  [
+                                                               "order-controller"
+                                                           ],
+                                                  "operationId":  "list",
+                                                  "responses":  {
+                                                                    "200":  {
+                                                                                "description":  "OK",
+                                                                                "content":  {
+                                                                                                "*/*":  {
+                                                                                                            "schema":  {
+                                                                                                                           "type":  "array",
+                                                                                                                           "items":  {
+                                                                                                                                         "$ref":  "#/components/schemas/OrderResponse"
+                                                                                                                                     }
+                                                                                                                       }
+                                                                                                        }
+                                                                                            }
+                                                                            }
+                                                                }
+                                              },
+                                      "post":  {
+                                                   "tags":  [
+                                                                "order-controller"
+                                                            ],
+                                                   "operationId":  "checkout",
+                                                   "requestBody":  {
+                                                                       "content":  {
+                                                                                       "application/json":  {
+                                                                                                                "schema":  {
+                                                                                                                               "$ref":  "#/components/schemas/CheckoutRequest"
+                                                                                                                           }
+                                                                                                            }
+                                                                                   },
+                                                                       "required":  true
+                                                                   },
+                                                   "responses":  {
+                                                                     "201":  {
+                                                                                 "description":  "Created",
+                                                                                 "content":  {
+                                                                                                 "*/*":  {
+                                                                                                             "schema":  {
+                                                                                                                            "$ref":  "#/components/schemas/CheckoutResponse"
+                                                                                                                        }
+                                                                                                         }
+                                                                                             }
+                                                                             }
+                                                                 }
+                                               }
+                                  },
+                  "/api/orders/{id}/pay":  {
+                                               "post":  {
+                                                            "tags":  [
+                                                                         "order-controller"
+                                                                     ],
+                                                            "operationId":  "pay",
+                                                            "parameters":  [
+                                                                               {
+                                                                                   "name":  "id",
+                                                                                   "in":  "path",
+                                                                                   "required":  true,
+                                                                                   "schema":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int64"
+                                                                                              }
+                                                                               }
+                                                                           ],
+                                                            "requestBody":  {
+                                                                                "content":  {
+                                                                                                "application/json":  {
+                                                                                                                         "schema":  {
+                                                                                                                                        "$ref":  "#/components/schemas/PayRequest"
+                                                                                                                                    }
+                                                                                                                     }
+                                                                                            },
+                                                                                "required":  true
+                                                                            },
+                                                            "responses":  {
+                                                                              "200":  {
+                                                                                          "description":  "OK",
+                                                                                          "content":  {
+                                                                                                          "*/*":  {
+                                                                                                                      "schema":  {
+                                                                                                                                     "$ref":  "#/components/schemas/OrderResponse"
+                                                                                                                                 }
+                                                                                                                  }
+                                                                                                      }
+                                                                                      }
+                                                                          }
+                                                        }
+                                           },
+                  "/api/orders/{id}/cancel":  {
+                                                  "post":  {
+                                                               "tags":  [
+                                                                            "order-controller"
+                                                                        ],
+                                                               "operationId":  "cancel",
+                                                               "parameters":  [
+                                                                                  {
+                                                                                      "name":  "id",
+                                                                                      "in":  "path",
+                                                                                      "required":  true,
+                                                                                      "schema":  {
+                                                                                                     "type":  "integer",
+                                                                                                     "format":  "int64"
+                                                                                                 }
+                                                                                  }
+                                                                              ],
+                                                               "responses":  {
+                                                                                 "200":  {
+                                                                                             "description":  "OK",
+                                                                                             "content":  {
+                                                                                                             "*/*":  {
+                                                                                                                         "schema":  {
+                                                                                                                                        "$ref":  "#/components/schemas/OrderResponse"
+                                                                                                                                    }
+                                                                                                                     }
+                                                                                                         }
+                                                                                         }
+                                                                             }
+                                                           }
+                                              },
+                  "/api/orders/{id}/buy-again":  {
+                                                     "post":  {
+                                                                  "tags":  [
+                                                                               "order-controller"
+                                                                           ],
+                                                                  "operationId":  "buyAgain",
+                                                                  "parameters":  [
+                                                                                     {
+                                                                                         "name":  "id",
+                                                                                         "in":  "path",
+                                                                                         "required":  true,
+                                                                                         "schema":  {
+                                                                                                        "type":  "integer",
+                                                                                                        "format":  "int64"
+                                                                                                    }
+                                                                                     }
+                                                                                 ],
+                                                                  "responses":  {
+                                                                                    "200":  {
+                                                                                                "description":  "OK",
+                                                                                                "content":  {
+                                                                                                                "*/*":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/CartResponse"
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                                            }
+                                                                                            }
+                                                                                }
+                                                              }
+                                                 },
+                  "/api/cart/items":  {
+                                          "post":  {
+                                                       "tags":  [
+                                                                    "cart-controller"
+                                                                ],
+                                                       "operationId":  "add",
+                                                       "requestBody":  {
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/AddToCartRequest"
+                                                                                                                               }
+                                                                                                                }
+                                                                                       },
+                                                                           "required":  true
+                                                                       },
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  "OK",
+                                                                                     "content":  {
+                                                                                                     "*/*":  {
+                                                                                                                 "schema":  {
+                                                                                                                                "$ref":  "#/components/schemas/CartResponse"
+                                                                                                                            }
+                                                                                                             }
+                                                                                                 }
+                                                                                 }
+                                                                     }
+                                                   }
+                                      },
+                  "/api/auth/register":  {
+                                             "post":  {
+                                                          "tags":  [
+                                                                       "auth-controller"
+                                                                   ],
+                                                          "operationId":  "register",
+                                                          "requestBody":  {
+                                                                              "content":  {
+                                                                                              "application/json":  {
+                                                                                                                       "schema":  {
+                                                                                                                                      "$ref":  "#/components/schemas/RegisterRequest"
+                                                                                                                                  }
+                                                                                                                   }
+                                                                                          },
+                                                                              "required":  true
+                                                                          },
+                                                          "responses":  {
+                                                                            "200":  {
+                                                                                        "description":  "OK",
+                                                                                        "content":  {
+                                                                                                        "*/*":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/UserResponse"
+                                                                                                                               }
+                                                                                                                }
+                                                                                                    }
+                                                                                    }
+                                                                        }
+                                                      }
+                                         },
+                  "/api/auth/logout":  {
+                                           "post":  {
+                                                        "tags":  [
+                                                                     "auth-controller"
+                                                                 ],
+                                                        "operationId":  "logout",
+                                                        "responses":  {
+                                                                          "200":  {
+                                                                                      "description":  "OK"
+                                                                                  }
+                                                                      }
+                                                    }
+                                       },
+                  "/api/auth/login":  {
+                                          "post":  {
+                                                       "tags":  [
+                                                                    "auth-controller"
+                                                                ],
+                                                       "operationId":  "login",
+                                                       "requestBody":  {
+                                                                           "content":  {
+                                                                                           "application/json":  {
+                                                                                                                    "schema":  {
+                                                                                                                                   "$ref":  "#/components/schemas/LoginRequest"
+                                                                                                                               }
+                                                                                                                }
+                                                                                       },
+                                                                           "required":  true
+                                                                       },
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  "OK",
+                                                                                     "content":  {
+                                                                                                     "*/*":  {
+                                                                                                                 "schema":  {
+                                                                                                                                "$ref":  "#/components/schemas/UserResponse"
+                                                                                                                            }
+                                                                                                             }
+                                                                                                 }
+                                                                                 }
+                                                                     }
+                                                   }
+                                      },
+                  "/api/addresses":  {
+                                         "get":  {
+                                                     "tags":  [
+                                                                  "cart-controller"
+                                                              ],
+                                                     "operationId":  "addresses",
+                                                     "responses":  {
+                                                                       "200":  {
+                                                                                   "description":  "OK",
+                                                                                   "content":  {
+                                                                                                   "*/*":  {
+                                                                                                               "schema":  {
+                                                                                                                              "type":  "array",
+                                                                                                                              "items":  {
+                                                                                                                                            "$ref":  "#/components/schemas/AddressResponse"
+                                                                                                                                        }
+                                                                                                                          }
+                                                                                                           }
+                                                                                               }
+                                                                               }
+                                                                   }
+                                                 },
+                                         "post":  {
+                                                      "tags":  [
+                                                                   "cart-controller"
+                                                               ],
+                                                      "operationId":  "createAddress",
+                                                      "requestBody":  {
+                                                                          "content":  {
+                                                                                          "application/json":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/AddressRequest"
+                                                                                                                              }
+                                                                                                               }
+                                                                                      },
+                                                                          "required":  true
+                                                                      },
+                                                      "responses":  {
+                                                                        "201":  {
+                                                                                    "description":  "Created",
+                                                                                    "content":  {
+                                                                                                    "*/*":  {
+                                                                                                                "schema":  {
+                                                                                                                               "$ref":  "#/components/schemas/AddressResponse"
+                                                                                                                           }
+                                                                                                            }
+                                                                                                }
+                                                                                }
+                                                                    }
+                                                  }
+                                     },
+                  "/api/recommendations":  {
+                                               "get":  {
+                                                           "tags":  [
+                                                                        "cart-controller"
+                                                                    ],
+                                                           "operationId":  "recommendations",
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "OK",
+                                                                                         "content":  {
+                                                                                                         "*/*":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "type":  "array",
+                                                                                                                                    "items":  {
+                                                                                                                                                  "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                              }
+                                                                                                                                }
+                                                                                                                 }
+                                                                                                     }
+                                                                                     }
+                                                                         }
+                                                       }
+                                           },
+                  "/api/payments/config":  {
+                                               "get":  {
+                                                           "tags":  [
+                                                                        "order-controller"
+                                                                    ],
+                                                           "operationId":  "paymentConfig",
+                                                           "responses":  {
+                                                                             "200":  {
+                                                                                         "description":  "OK",
+                                                                                         "content":  {
+                                                                                                         "*/*":  {
+                                                                                                                     "schema":  {
+                                                                                                                                    "$ref":  "#/components/schemas/PaymentConfigResponse"
+                                                                                                                                }
+                                                                                                                 }
+                                                                                                     }
+                                                                                     }
+                                                                         }
+                                                       }
+                                           },
+                  "/api/orders/{id}":  {
+                                           "get":  {
+                                                       "tags":  [
+                                                                    "order-controller"
+                                                                ],
+                                                       "operationId":  "get",
+                                                       "parameters":  [
+                                                                          {
+                                                                              "name":  "id",
+                                                                              "in":  "path",
+                                                                              "required":  true,
+                                                                              "schema":  {
+                                                                                             "type":  "integer",
+                                                                                             "format":  "int64"
+                                                                                         }
+                                                                          }
+                                                                      ],
+                                                       "responses":  {
+                                                                         "200":  {
+                                                                                     "description":  "OK",
+                                                                                     "content":  {
+                                                                                                     "*/*":  {
+                                                                                                                 "schema":  {
+                                                                                                                                "$ref":  "#/components/schemas/OrderResponse"
+                                                                                                                            }
+                                                                                                             }
+                                                                                                 }
+                                                                                 }
+                                                                     }
+                                                   }
+                                       },
+                  "/api/categories":  {
+                                          "get":  {
+                                                      "tags":  [
+                                                                   "catalogue-controller"
+                                                               ],
+                                                      "operationId":  "categories",
+                                                      "responses":  {
+                                                                        "200":  {
+                                                                                    "description":  "OK",
+                                                                                    "content":  {
+                                                                                                    "*/*":  {
+                                                                                                                "schema":  {
+                                                                                                                               "type":  "array",
+                                                                                                                               "items":  {
+                                                                                                                                             "$ref":  "#/components/schemas/CategoryResponse"
+                                                                                                                                         }
+                                                                                                                           }
+                                                                                                            }
+                                                                                                }
+                                                                                }
+                                                                    }
+                                                  }
+                                      },
+                  "/api/cart":  {
+                                    "get":  {
+                                                "tags":  [
+                                                             "cart-controller"
+                                                         ],
+                                                "operationId":  "cart",
+                                                "responses":  {
+                                                                  "200":  {
+                                                                              "description":  "OK",
+                                                                              "content":  {
+                                                                                              "*/*":  {
+                                                                                                          "schema":  {
+                                                                                                                         "$ref":  "#/components/schemas/CartResponse"
+                                                                                                                     }
+                                                                                                      }
+                                                                                          }
+                                                                          }
+                                                              }
+                                            }
+                                },
+                  "/api/brands":  {
+                                      "get":  {
+                                                  "tags":  [
+                                                               "catalogue-controller"
+                                                           ],
+                                                  "operationId":  "brands",
+                                                  "responses":  {
+                                                                    "200":  {
+                                                                                "description":  "OK",
+                                                                                "content":  {
+                                                                                                "*/*":  {
+                                                                                                            "schema":  {
+                                                                                                                           "type":  "array",
+                                                                                                                           "items":  {
+                                                                                                                                         "$ref":  "#/components/schemas/BrandResponse"
+                                                                                                                                     }
+                                                                                                                       }
+                                                                                                        }
+                                                                                            }
+                                                                            }
+                                                                }
+                                              }
+                                  },
+                  "/api/books":  {
+                                     "get":  {
+                                                 "tags":  [
+                                                              "catalogue-controller"
+                                                          ],
+                                                 "operationId":  "books",
+                                                 "parameters":  [
+                                                                    {
+                                                                        "name":  "categoryId",
+                                                                        "in":  "query",
+                                                                        "required":  false,
+                                                                        "schema":  {
+                                                                                       "type":  "integer",
+                                                                                       "format":  "int64"
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "name":  "brandId",
+                                                                        "in":  "query",
+                                                                        "required":  false,
+                                                                        "schema":  {
+                                                                                       "type":  "integer",
+                                                                                       "format":  "int64"
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "name":  "q",
+                                                                        "in":  "query",
+                                                                        "required":  false,
+                                                                        "schema":  {
+                                                                                       "type":  "string"
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "name":  "sort",
+                                                                        "in":  "query",
+                                                                        "required":  false,
+                                                                        "schema":  {
+                                                                                       "type":  "string"
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "name":  "page",
+                                                                        "in":  "query",
+                                                                        "required":  false,
+                                                                        "schema":  {
+                                                                                       "type":  "integer",
+                                                                                       "format":  "int32",
+                                                                                       "default":  0
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "name":  "size",
+                                                                        "in":  "query",
+                                                                        "required":  false,
+                                                                        "schema":  {
+                                                                                       "type":  "integer",
+                                                                                       "format":  "int32",
+                                                                                       "default":  12
+                                                                                   }
+                                                                    }
+                                                                ],
+                                                 "responses":  {
+                                                                   "200":  {
+                                                                               "description":  "OK",
+                                                                               "content":  {
+                                                                                               "*/*":  {
+                                                                                                           "schema":  {
+                                                                                                                          "$ref":  "#/components/schemas/PageResponseBookResponse"
+                                                                                                                      }
+                                                                                                       }
+                                                                                           }
+                                                                           }
+                                                               }
+                                             }
+                                 },
+                  "/api/books/{id}":  {
+                                          "get":  {
+                                                      "tags":  [
+                                                                   "catalogue-controller"
+                                                               ],
+                                                      "operationId":  "book",
+                                                      "parameters":  [
+                                                                         {
+                                                                             "name":  "id",
+                                                                             "in":  "path",
+                                                                             "required":  true,
+                                                                             "schema":  {
+                                                                                            "type":  "integer",
+                                                                                            "format":  "int64"
+                                                                                        }
+                                                                         }
+                                                                     ],
+                                                      "responses":  {
+                                                                        "200":  {
+                                                                                    "description":  "OK",
+                                                                                    "content":  {
+                                                                                                    "*/*":  {
+                                                                                                                "schema":  {
+                                                                                                                               "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                           }
+                                                                                                            }
+                                                                                                }
+                                                                                }
+                                                                    }
+                                                  }
+                                      },
+                  "/api/books/{id}/related":  {
+                                                  "get":  {
+                                                              "tags":  [
+                                                                           "catalogue-controller"
+                                                                       ],
+                                                              "operationId":  "related",
+                                                              "parameters":  [
+                                                                                 {
+                                                                                     "name":  "id",
+                                                                                     "in":  "path",
+                                                                                     "required":  true,
+                                                                                     "schema":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int64"
+                                                                                                }
+                                                                                 }
+                                                                             ],
+                                                              "responses":  {
+                                                                                "200":  {
+                                                                                            "description":  "OK",
+                                                                                            "content":  {
+                                                                                                            "*/*":  {
+                                                                                                                        "schema":  {
+                                                                                                                                       "type":  "array",
+                                                                                                                                       "items":  {
+                                                                                                                                                     "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                                                 }
+                                                                                                                                   }
+                                                                                                                    }
+                                                                                                        }
+                                                                                        }
+                                                                            }
+                                                          }
+                                              },
+                  "/api/auth/me":  {
+                                       "get":  {
+                                                   "tags":  [
+                                                                "auth-controller"
+                                                            ],
+                                                   "operationId":  "me",
+                                                   "responses":  {
+                                                                     "200":  {
+                                                                                 "description":  "OK",
+                                                                                 "content":  {
+                                                                                                 "*/*":  {
+                                                                                                             "schema":  {
+                                                                                                                            "$ref":  "#/components/schemas/UserResponse"
+                                                                                                                        }
+                                                                                                         }
+                                                                                             }
+                                                                             }
+                                                                 }
+                                               }
+                                   }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "UpdateCartItemRequest":  {
+                                                                     "type":  "object",
+                                                                     "properties":  {
+                                                                                        "quantity":  {
+                                                                                                         "type":  "integer",
+                                                                                                         "format":  "int32",
+                                                                                                         "maximum":  20,
+                                                                                                         "minimum":  1
+                                                                                                     }
+                                                                                    }
+                                                                 },
+                                       "BookResponse":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "integer",
+                                                                                          "format":  "int64"
+                                                                                      },
+                                                                               "title":  {
+                                                                                             "type":  "string"
+                                                                                         },
+                                                                               "author":  {
+                                                                                              "type":  "string"
+                                                                                          },
+                                                                               "description":  {
+                                                                                                   "type":  "string"
+                                                                                               },
+                                                                               "price":  {
+                                                                                             "type":  "number"
+                                                                                         },
+                                                                               "stock":  {
+                                                                                             "type":  "integer",
+                                                                                             "format":  "int32"
+                                                                                         },
+                                                                               "inStock":  {
+                                                                                               "type":  "boolean"
+                                                                                           },
+                                                                               "coverColor":  {
+                                                                                                  "type":  "string"
+                                                                                              },
+                                                                               "category":  {
+                                                                                                "$ref":  "#/components/schemas/CategoryResponse"
+                                                                                            },
+                                                                               "brand":  {
+                                                                                             "$ref":  "#/components/schemas/BrandResponse"
+                                                                                         },
+                                                                               "estimatedDelivery":  {
+                                                                                                         "type":  "string",
+                                                                                                         "format":  "date"
+                                                                                                     }
+                                                                           }
+                                                        },
+                                       "BrandResponse":  {
+                                                             "type":  "object",
+                                                             "properties":  {
+                                                                                "id":  {
+                                                                                           "type":  "integer",
+                                                                                           "format":  "int64"
+                                                                                       },
+                                                                                "name":  {
+                                                                                             "type":  "string"
+                                                                                         }
+                                                                            }
+                                                         },
+                                       "CartItemResponse":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+                                                                                   "bookId":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int64"
+                                                                                              },
+                                                                                   "book":  {
+                                                                                                "$ref":  "#/components/schemas/BookResponse"
+                                                                                            },
+                                                                                   "quantity":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int32"
+                                                                                                },
+                                                                                   "lineTotal":  {
+                                                                                                     "type":  "number"
+                                                                                                 }
+                                                                               }
+                                                            },
+                                       "CartResponse":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "items":  {
+                                                                                             "type":  "array",
+                                                                                             "items":  {
+                                                                                                           "$ref":  "#/components/schemas/CartItemResponse"
+                                                                                                       }
+                                                                                         },
+                                                                               "subtotal":  {
+                                                                                                "type":  "number"
+                                                                                            },
+                                                                               "itemCount":  {
+                                                                                                 "type":  "integer",
+                                                                                                 "format":  "int32"
+                                                                                             }
+                                                                           }
+                                                        },
+                                       "CategoryResponse":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+                                                                                   "id":  {
+                                                                                              "type":  "integer",
+                                                                                              "format":  "int64"
+                                                                                          },
+                                                                                   "name":  {
+                                                                                                "type":  "string"
+                                                                                            },
+                                                                                   "slug":  {
+                                                                                                "type":  "string"
+                                                                                            }
+                                                                               }
+                                                            },
+                                       "CheckoutRequest":  {
+                                                               "type":  "object",
+                                                               "properties":  {
+                                                                                  "addressId":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int64"
+                                                                                                },
+                                                                                  "giftPoints":  {
+                                                                                                     "type":  "integer",
+                                                                                                     "format":  "int32",
+                                                                                                     "minimum":  0
+                                                                                                 }
+                                                                              },
+                                                               "required":  [
+                                                                                "addressId"
+                                                                            ]
+                                                           },
+                                       "AddressResponse":  {
+                                                               "type":  "object",
+                                                               "properties":  {
+                                                                                  "id":  {
+                                                                                             "type":  "integer",
+                                                                                             "format":  "int64"
+                                                                                         },
+                                                                                  "fullName":  {
+                                                                                                   "type":  "string"
+                                                                                               },
+                                                                                  "line1":  {
+                                                                                                "type":  "string"
+                                                                                            },
+                                                                                  "line2":  {
+                                                                                                "type":  "string"
+                                                                                            },
+                                                                                  "city":  {
+                                                                                               "type":  "string"
+                                                                                           },
+                                                                                  "state":  {
+                                                                                                "type":  "string"
+                                                                                            },
+                                                                                  "postalCode":  {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                                  "country":  {
+                                                                                                  "type":  "string"
+                                                                                              }
+                                                                              }
+                                                           },
+                                       "CheckoutResponse":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+                                                                                   "order":  {
+                                                                                                 "$ref":  "#/components/schemas/OrderResponse"
+                                                                                             },
+                                                                                   "payment":  {
+                                                                                                   "$ref":  "#/components/schemas/PaymentInfo"
+                                                                                               }
+                                                                               }
+                                                            },
+                                       "OrderItemResponse":  {
+                                                                 "type":  "object",
+                                                                 "properties":  {
+                                                                                    "bookId":  {
+                                                                                                   "type":  "integer",
+                                                                                                   "format":  "int64"
+                                                                                               },
+                                                                                    "title":  {
+                                                                                                  "type":  "string"
+                                                                                              },
+                                                                                    "unitPrice":  {
+                                                                                                      "type":  "number"
+                                                                                                  },
+                                                                                    "quantity":  {
+                                                                                                     "type":  "integer",
+                                                                                                     "format":  "int32"
+                                                                                                 },
+                                                                                    "lineTotal":  {
+                                                                                                      "type":  "number"
+                                                                                                  },
+                                                                                    "coverColor":  {
+                                                                                                       "type":  "string"
+                                                                                                   }
+                                                                                }
+                                                             },
+                                       "OrderResponse":  {
+                                                             "type":  "object",
+                                                             "properties":  {
+                                                                                "id":  {
+                                                                                           "type":  "integer",
+                                                                                           "format":  "int64"
+                                                                                       },
+                                                                                "status":  {
+                                                                                               "type":  "string",
+                                                                                               "enum":  [
+                                                                                                            "PENDING_PAYMENT",
+                                                                                                            "PAID",
+                                                                                                            "CANCELLED",
+                                                                                                            "EXPIRED"
+                                                                                                        ]
+                                                                                           },
+                                                                                "items":  {
+                                                                                              "type":  "array",
+                                                                                              "items":  {
+                                                                                                            "$ref":  "#/components/schemas/OrderItemResponse"
+                                                                                                        }
+                                                                                          },
+                                                                                "subtotal":  {
+                                                                                                 "type":  "number"
+                                                                                             },
+                                                                                "pointsRedeemed":  {
+                                                                                                       "type":  "integer",
+                                                                                                       "format":  "int32"
+                                                                                                   },
+                                                                                "discount":  {
+                                                                                                 "type":  "number"
+                                                                                             },
+                                                                                "total":  {
+                                                                                              "type":  "number"
+                                                                                          },
+                                                                                "pointsEarned":  {
+                                                                                                     "type":  "integer",
+                                                                                                     "format":  "int32"
+                                                                                                 },
+                                                                                "shippingAddress":  {
+                                                                                                        "$ref":  "#/components/schemas/AddressResponse"
+                                                                                                    },
+                                                                                "paymentProvider":  {
+                                                                                                        "type":  "string",
+                                                                                                        "enum":  [
+                                                                                                                     "SANDBOX",
+                                                                                                                     "STRIPE"
+                                                                                                                 ]
+                                                                                                    },
+                                                                                "paymentMethodDetail":  {
+                                                                                                            "type":  "string"
+                                                                                                        },
+                                                                                "createdAt":  {
+                                                                                                  "type":  "string",
+                                                                                                  "format":  "date-time"
+                                                                                              },
+                                                                                "paidAt":  {
+                                                                                               "type":  "string",
+                                                                                               "format":  "date-time"
+                                                                                           },
+                                                                                "cancelledAt":  {
+                                                                                                    "type":  "string",
+                                                                                                    "format":  "date-time"
+                                                                                                },
+                                                                                "estimatedDelivery":  {
+                                                                                                          "type":  "string",
+                                                                                                          "format":  "date"
+                                                                                                      },
+                                                                                "cancellable":  {
+                                                                                                    "type":  "boolean"
+                                                                                                },
+                                                                                "cancellableUntil":  {
+                                                                                                         "type":  "string",
+                                                                                                         "format":  "date-time"
+                                                                                                     }
+                                                                            }
+                                                         },
+                                       "PaymentInfo":  {
+                                                           "type":  "object",
+                                                           "properties":  {
+                                                                              "provider":  {
+                                                                                               "type":  "string",
+                                                                                               "enum":  [
+                                                                                                            "SANDBOX",
+                                                                                                            "STRIPE"
+                                                                                                        ]
+                                                                                           },
+                                                                              "publishableKey":  {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                              "clientSecret":  {
+                                                                                                   "type":  "string"
+                                                                                               }
+                                                                          }
+                                                       },
+                                       "CardPayment":  {
+                                                           "type":  "object",
+                                                           "properties":  {
+                                                                              "cardNumber":  {
+                                                                                                 "type":  "string",
+                                                                                                 "minLength":  1,
+                                                                                                 "pattern":  "\\d{12,19}"
+                                                                                             },
+                                                                              "expMonth":  {
+                                                                                               "type":  "integer",
+                                                                                               "format":  "int32",
+                                                                                               "maximum":  12,
+                                                                                               "minimum":  1
+                                                                                           },
+                                                                              "expYear":  {
+                                                                                              "type":  "integer",
+                                                                                              "format":  "int32",
+                                                                                              "maximum":  2100,
+                                                                                              "minimum":  2000
+                                                                                          },
+                                                                              "cvv":  {
+                                                                                          "type":  "string",
+                                                                                          "minLength":  1,
+                                                                                          "pattern":  "\\d{3,4}"
+                                                                                      },
+                                                                              "nameOnCard":  {
+                                                                                                 "type":  "string",
+                                                                                                 "maxLength":  120,
+                                                                                                 "minLength":  0
+                                                                                             }
+                                                                          },
+                                                           "required":  [
+                                                                            "cardNumber",
+                                                                            "cvv",
+                                                                            "nameOnCard"
+                                                                        ]
+                                                       },
+                                       "PayRequest":  {
+                                                          "type":  "object",
+                                                          "properties":  {
+                                                                             "card":  {
+                                                                                          "$ref":  "#/components/schemas/CardPayment"
+                                                                                      },
+                                                                             "paymentIntentId":  {
+                                                                                                     "type":  "string",
+                                                                                                     "maxLength":  100,
+                                                                                                     "minLength":  0
+                                                                                                 }
+                                                                         }
+                                                      },
+                                       "AddToCartRequest":  {
+                                                                "type":  "object",
+                                                                "properties":  {
+                                                                                   "bookId":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int64"
+                                                                                              },
+                                                                                   "quantity":  {
+                                                                                                    "type":  "integer",
+                                                                                                    "format":  "int32",
+                                                                                                    "maximum":  20,
+                                                                                                    "minimum":  1
+                                                                                                }
+                                                                               },
+                                                                "required":  [
+                                                                                 "bookId"
+                                                                             ]
+                                                            },
+                                       "RegisterRequest":  {
+                                                               "type":  "object",
+                                                               "properties":  {
+                                                                                  "email":  {
+                                                                                                "type":  "string",
+                                                                                                "format":  "email",
+                                                                                                "maxLength":  255,
+                                                                                                "minLength":  0
+                                                                                            },
+                                                                                  "password":  {
+                                                                                                   "type":  "string",
+                                                                                                   "maxLength":  72,
+                                                                                                   "minLength":  8
+                                                                                               },
+                                                                                  "fullName":  {
+                                                                                                   "type":  "string",
+                                                                                                   "maxLength":  120,
+                                                                                                   "minLength":  0
+                                                                                               }
+                                                                              },
+                                                               "required":  [
+                                                                                "email",
+                                                                                "fullName",
+                                                                                "password"
+                                                                            ]
+                                                           },
+                                       "UserResponse":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "integer",
+                                                                                          "format":  "int64"
+                                                                                      },
+                                                                               "email":  {
+                                                                                             "type":  "string"
+                                                                                         },
+                                                                               "fullName":  {
+                                                                                                "type":  "string"
+                                                                                            },
+                                                                               "giftPoints":  {
+                                                                                                  "type":  "integer",
+                                                                                                  "format":  "int32"
+                                                                                              }
+                                                                           }
+                                                        },
+                                       "LoginRequest":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "email":  {
+                                                                                             "type":  "string",
+                                                                                             "maxLength":  255,
+                                                                                             "minLength":  0
+                                                                                         },
+                                                                               "password":  {
+                                                                                                "type":  "string",
+                                                                                                "maxLength":  72,
+                                                                                                "minLength":  0
+                                                                                            }
+                                                                           },
+                                                            "required":  [
+                                                                             "email",
+                                                                             "password"
+                                                                         ]
+                                                        },
+                                       "AddressRequest":  {
+                                                              "type":  "object",
+                                                              "properties":  {
+                                                                                 "fullName":  {
+                                                                                                  "type":  "string",
+                                                                                                  "maxLength":  120,
+                                                                                                  "minLength":  0
+                                                                                              },
+                                                                                 "line1":  {
+                                                                                               "type":  "string",
+                                                                                               "maxLength":  200,
+                                                                                               "minLength":  0
+                                                                                           },
+                                                                                 "line2":  {
+                                                                                               "type":  "string",
+                                                                                               "maxLength":  200,
+                                                                                               "minLength":  0
+                                                                                           },
+                                                                                 "city":  {
+                                                                                              "type":  "string",
+                                                                                              "maxLength":  100,
+                                                                                              "minLength":  0
+                                                                                          },
+                                                                                 "state":  {
+                                                                                               "type":  "string",
+                                                                                               "maxLength":  100,
+                                                                                               "minLength":  0
+                                                                                           },
+                                                                                 "postalCode":  {
+                                                                                                    "type":  "string",
+                                                                                                    "maxLength":  20,
+                                                                                                    "minLength":  0
+                                                                                                },
+                                                                                 "country":  {
+                                                                                                 "type":  "string",
+                                                                                                 "maxLength":  100,
+                                                                                                 "minLength":  0
+                                                                                             }
+                                                                             },
+                                                              "required":  [
+                                                                               "city",
+                                                                               "country",
+                                                                               "fullName",
+                                                                               "line1",
+                                                                               "postalCode",
+                                                                               "state"
+                                                                           ]
+                                                          },
+                                       "PaymentConfigResponse":  {
+                                                                     "type":  "object",
+                                                                     "properties":  {
+                                                                                        "provider":  {
+                                                                                                         "type":  "string",
+                                                                                                         "enum":  [
+                                                                                                                      "SANDBOX",
+                                                                                                                      "STRIPE"
+                                                                                                                  ]
+                                                                                                     },
+                                                                                        "publishableKey":  {
+                                                                                                               "type":  "string"
+                                                                                                           }
+                                                                                    }
+                                                                 },
+                                       "PageResponseBookResponse":  {
+                                                                        "type":  "object",
+                                                                        "properties":  {
+                                                                                           "content":  {
+                                                                                                           "type":  "array",
+                                                                                                           "items":  {
+                                                                                                                         "$ref":  "#/components/schemas/BookResponse"
+                                                                                                                     }
+                                                                                                       },
+                                                                                           "page":  {
+                                                                                                        "type":  "integer",
+                                                                                                        "format":  "int32"
+                                                                                                    },
+                                                                                           "size":  {
+                                                                                                        "type":  "integer",
+                                                                                                        "format":  "int32"
+                                                                                                    },
+                                                                                           "totalElements":  {
+                                                                                                                 "type":  "integer",
+                                                                                                                 "format":  "int64"
+                                                                                                             },
+                                                                                           "totalPages":  {
+                                                                                                              "type":  "integer",
+                                                                                                              "format":  "int32"
+                                                                                                          }
+                                                                                       }
+                                                                    }
+                                   }
+                   }
+}
