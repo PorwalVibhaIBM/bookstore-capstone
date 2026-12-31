@@ -104,3 +104,5 @@ cd frontend ; npm test ; npm run build
 3. Backend: Spring Boot services/controllers/repositories under [`backend/src/main/java/com/bookstore`](backend/src/main/java/com/bookstore).
 4. Test APIs with Insomnia/Swagger UI; DB state is visible in PostgreSQL.
 5. Git: `git init`, `git checkout -b feature/api-implementation`, `git add .`, `git commit`, `git push origin feature/api-implementation`, then open a PR.
+
+_Capstone submission._
